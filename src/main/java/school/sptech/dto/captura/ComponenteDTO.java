@@ -5,6 +5,21 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Map;
 
+//@JsonIgnoreProperties(ignoreUnknown = true)
+//public record ComponenteDTO(
+//        String nome,
+//        SITUACAO situacao,
+//        Map<String, MetricaDTO> metricas,
+//
+//        // Exclusivos de CPU
+//        @JsonProperty("qtd_nucleos_fisicos")
+//        Integer qtdNucleosFisicos,
+//
+//        @JsonProperty("qtd_nucleos_logicos")
+//        Integer qtdNucleosLogicos
+//) {
+//}
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ComponenteDTO(
         String nome,

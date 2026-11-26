@@ -4,6 +4,23 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Map;
+
+//@JsonIgnoreProperties(ignoreUnknown = true)
+//public record CapturaDTO(
+//        @JsonProperty("id_empresa")
+//        String idEmpresa,
+//
+//        @JsonProperty("id_embarcado")
+//        String idEmbarcado,
+//
+//        @JsonProperty("endereco_mac")
+//        String enderecoMac,
+//
+//        String timestamp,
+//
+//        Map<String, ComponenteDTO> componentes
+//){}
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record CapturaDTO(

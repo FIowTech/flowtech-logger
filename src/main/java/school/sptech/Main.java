@@ -6,6 +6,8 @@ import school.sptech.dao.EmbarcadoDAO;
 import school.sptech.dao.EmpresaDAO;
 import school.sptech.dto.captura.CapturaDTO;
 import school.sptech.dto.captura.ComponenteDTO;
+import school.sptech.dto.captura.MetricaDTO;
+import school.sptech.dto.captura.SITUACAO;
 import school.sptech.model.Embarcado;
 import school.sptech.model.Empresa;
 import school.sptech.service.EmpresaService;
@@ -21,6 +23,26 @@ import java.util.Map;
 public class Main {
     public static void main(String[] args) {
         String bucketName = "flowtech-datalake";
+
+//        Map<String, MetricaDTO> metricasCpu = new HashMap<>();
+//        MetricaDTO metricasCpuUSO = new MetricaDTO("Uso", SITUACAO.NORMAL, "pct", 0.0, 0.0, 0.0, 0.0, 0.0);
+//
+//
+//        Map<String, ComponenteDTO> componentes = new HashMap<>();
+//        ComponenteDTO componenteCPU = new ComponenteDTO("cpu", SITUACAO.NORMAL, metricasCpu);
+//
+//        metricasCpu.put("uso", metricasCpuUSO);
+//        componentes.put("CPU", componenteCPU);
+//
+//        CapturaDTO capturaDTO = new CapturaDTO(
+//                "",
+//                "",
+//                "",
+//                "",
+//                componentes
+//        );
+//
+//        capturaDTO.componentes().get("").metricas().get("").nome();
 
         JdbcTemplate connection = JdbcConfig.getJdbcTemplate();
         S3Service s3Service = new S3Service();
