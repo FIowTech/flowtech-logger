@@ -5,41 +5,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Map;
 
-//@JsonIgnoreProperties(ignoreUnknown = true)
-//public record ComponenteDTO(
-//        String nome,
-//        SITUACAO situacao,
-//        Map<String, MetricaDTO> metricas,
-//
-//        // Exclusivos de CPU
-//        @JsonProperty("qtd_nucleos_fisicos")
-//        Integer qtdNucleosFisicos,
-//
-//        @JsonProperty("qtd_nucleos_logicos")
-//        Integer qtdNucleosLogicos
-//) {
-//}
-
+// Ignora campos não declarados nesta Classe (ex.: maior_processo, pacotes, load_avg_*)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ComponenteDTO(
         String nome,
 
-        Double valor,
+        SITUACAO situacao,
 
-        String situacao,
+        Map<String, MetricaDTO> metricas,
 
-        @JsonProperty("limite_max")
-        Double limiteMax,
+        // Exclusivos de CPU
+        @JsonProperty("qtd_nucleos_fisicos")
+        Integer qtdNucleosFisicos,
 
-        @JsonProperty("limite_min")
-        Double limiteMin
+        @JsonProperty("qtd_nucleos_logicos")
+        Integer qtdNucleosLogicos
 ) {}
-
-// Ignora campos não declarados nesta Classe
-//@JsonIgnoreProperties(ignoreUnknown = true)
-//public record ComponenteDTO(
-//        @JsonProperty("id_componente")
-//        Integer idComponente,
-//
-//        Map<String, MetricaDTO> metricas
-//) {}

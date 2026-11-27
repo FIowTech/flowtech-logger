@@ -18,13 +18,17 @@ public class EmbarcadoDAO {
         return connection.query(sql, new BeanPropertyRowMapper<>(Embarcado.class));
     }
 
+    // Devolve null quando nenhum embarcado é encontrado
+    // (queryForObject lançaria EmptyResultDataAccessException)
     public Embarcado getByIdAndEmpresaId(Integer idEmbarcado, Integer empresaId) {
         String sql = "SELECT * FROM embarcado WHERE id_embarcado = ? AND empresa_id = ?";
-        return connection.queryForObject(sql, new BeanPropertyRowMapper<>(Embarcado.class), idEmbarcado, empresaId);
+        List<Embarcado> embarcados = connection.query(sql, new BeanPropertyRowMapper<>(Embarcado.class), idEmbarcado, empresaId);
+        return embarcados.isEmpty() ? null : embarcados.getFirst();
     }
 
     public Embarcado getByEnderecoMac(String enderecoMac) {
         String sql = "SELECT * FROM embarcado WHERE endereco_mac = ?";
-        return connection.queryForObject(sql, new BeanPropertyRowMapper<>(Embarcado.class), enderecoMac);
+        List<Embarcado> embarcados = connection.query(sql, new BeanPropertyRowMapper<>(Embarcado.class), enderecoMac);
+        return embarcados.isEmpty() ? null : embarcados.getFirst();
     }
 }

@@ -18,8 +18,10 @@ public class EmpresaDAO {
         return connection.query(sql, new BeanPropertyRowMapper<>(Empresa.class));
     }
 
+    // Devolve null quando a empresa não é encontrada
     public Empresa getById(Integer idEmpresa) {
         String sql = "SELECT * FROM empresa WHERE id_empresa = ?";
-        return connection.queryForObject(sql, new BeanPropertyRowMapper<>(Empresa.class), idEmpresa);
+        List<Empresa> empresas = connection.query(sql, new BeanPropertyRowMapper<>(Empresa.class), idEmpresa);
+        return empresas.isEmpty() ? null : empresas.getFirst();
     }
 }

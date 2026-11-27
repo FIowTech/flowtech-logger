@@ -1,9 +1,9 @@
 package school.sptech.dto.captura;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+// Ignora campos não declarados nesta Classe (ex.: por_nucleo)
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record MetricaDTO(
         String nome,
@@ -25,6 +25,4 @@ public record MetricaDTO(
 
         @JsonProperty("limite_min")
         Double limiteMin
-
-) {
-}
+) {}
