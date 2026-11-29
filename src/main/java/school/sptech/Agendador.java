@@ -28,7 +28,7 @@ import java.util.stream.Collectors;
 
 public class Agendador {
 
-    private static final String BUCKET_NAME = "flowtech-gabriel";
+    private static final String BUCKET_NAME = System.getenv("AWS_BUCKET_NAME");
     private static final long INTERVALO_MINUTOS = 10;
     private static final DateTimeFormatter LOG_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 

@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
-        String bucketName = "flowtech-gabriel";
+        String bucketName = System.getenv("AWS_BUCKET_NAME");
 
         JdbcTemplate connection = JdbcConfig.getJdbcTemplate();
         S3Service s3Service = new S3Service();
