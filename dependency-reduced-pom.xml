@@ -18,7 +18,7 @@
             <configuration>
               <transformers>
                 <transformer>
-                  <mainClass>school.sptech.Main</mainClass>
+                  <mainClass>school.sptech.Agendador</mainClass>
                 </transformer>
               </transformers>
               <filters>
@@ -51,13 +51,13 @@
   </dependencyManagement>
   <properties>
     <hikaricp.version>5.1.0</hikaricp.version>
+    <maven.compiler.target>21</maven.compiler.target>
     <maven.compiler.source>21</maven.compiler.source>
     <aws.sdk.version>2.29.0</aws.sdk.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jackson.version>2.18.1</jackson.version>
+    <mysql.connector.version>9.1.0</mysql.connector.version>
     <maven.shade.plugin.version>3.6.0</maven.shade.plugin.version>
     <spring.jdbc.version>6.1.14</spring.jdbc.version>
-    <maven.compiler.target>21</maven.compiler.target>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <mysql.connector.version>9.1.0</mysql.connector.version>
   </properties>
 </project>

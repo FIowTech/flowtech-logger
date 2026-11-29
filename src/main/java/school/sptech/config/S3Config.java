@@ -8,8 +8,13 @@ public class S3Config {
     private final S3Client s3Client;
 
     public S3Config() {
+        String awsRegion = System.getenv("AWS_REGION");
+        Region region = (awsRegion != null && !awsRegion.isBlank())
+                ? Region.of(awsRegion)
+                : Region.US_EAST_1;
+
         this.s3Client = S3Client.builder()
-                .region(Region.US_EAST_1)
+                .region(region)
                 .credentialsProvider(DefaultCredentialsProvider.create())
                 .build();
     }

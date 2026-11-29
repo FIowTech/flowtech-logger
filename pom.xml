@@ -87,7 +87,7 @@
                         <configuration>
                             <transformers>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>school.sptech.Main</mainClass>
+                                    <mainClass>school.sptech.Agendador</mainClass>
                                 </transformer>
                             </transformers>
                             <filters>
